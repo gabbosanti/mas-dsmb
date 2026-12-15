@@ -43,6 +43,7 @@ class PlayerPerception:
             self.position.x + self.width / 2, self.position.y + self.height / 2
         )
 
+
 @dataclass(frozen=True, slots=True)
 class EnemyPerception:
     """Raw, immutable snapshot of the world sent to an enemy agent.
@@ -86,7 +87,8 @@ class EnemyPerceptionMessage:
     perception: EnemyPerception
 
 
-#---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+
 
 @dataclass(frozen=True, slots=True)
 class EnemyObservation:

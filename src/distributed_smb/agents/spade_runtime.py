@@ -213,7 +213,9 @@ class SpadeRuntime:
         for player_id, message in latest.items():
             agent = self.player_agents.get(player_id)
             if agent is None:
-                LOGGER.debug("No SPADE agent for player %s, perception dropped", player_id)
+                LOGGER.debug(
+                    "No SPADE agent for player %s, perception dropped", player_id
+                )
                 continue
             agent.perceive(message)
             delivered += 1

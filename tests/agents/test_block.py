@@ -74,8 +74,14 @@ class Squad:
         )
 
     def lakitu_sees(
-        self, enemy_id, center_x, *, sequence, center_y=CRUISE_Y,
-        direction=SightDirection.RIGHT, obstacles=(FLOOR,),
+        self,
+        enemy_id,
+        center_x,
+        *,
+        sequence,
+        center_y=CRUISE_Y,
+        direction=SightDirection.RIGHT,
+        obstacles=(FLOOR,),
     ):
         self.agents[enemy_id]._update_beliefs(
             KoopaPerception(
@@ -221,7 +227,8 @@ def test_goombas_no_longer_encircle_each_other(squad):
 
     assert squad.actions()["enemy-2"] == [EnemyAction.MOVE_RIGHT]
     assert not any(
-        b.startswith("player_spotted") for b in squad.agents["enemy-2"].bdi.get_beliefs()
+        b.startswith("player_spotted")
+        for b in squad.agents["enemy-2"].bdi.get_beliefs()
     )
 
 
@@ -247,7 +254,9 @@ def test_both_agents_log_their_part(squad, caplog):
     squad.lakitu_sees("enemy-3", 700, sequence=10)
     squad.think()
 
-    assert "[goomba enemy-1] start -> kill_mario: sees the player at x=400" in caplog.text
+    assert (
+        "[goomba enemy-1] start -> kill_mario: sees the player at x=400" in caplog.text
+    )
     assert (
         "[koopa enemy-3] patrol -> block: enemy-1 is chasing the player towards it: "
         "[goomba enemy-1 x=300 | player x=400 | lakitu enemy-3 x=700] "

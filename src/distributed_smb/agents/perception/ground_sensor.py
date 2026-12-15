@@ -82,7 +82,10 @@ class GroundSensor:
         """
         head, feet = position.y, position.y + height
         for obstacle in obstacles:
-            if not (obstacle.y < feet - self.tolerance and obstacle.y + obstacle.height > head):
+            if not (
+                obstacle.y < feet - self.tolerance
+                and obstacle.y + obstacle.height > head
+            ):
                 continue
             if direction is SightDirection.RIGHT:
                 gap = obstacle.x - (position.x + width)

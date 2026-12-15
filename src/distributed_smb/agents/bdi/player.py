@@ -53,7 +53,11 @@ class PlayerAgent(GameAgent):
 
     def _update_beliefs(self, perception: PlayerAgentPerception, sequence: int) -> None:
         """Translate a game snapshot into facts consumed by the ASL plans."""
-        position, width, height = perception.position, perception.width, perception.height
+        position, width, height = (
+            perception.position,
+            perception.width,
+            perception.height,
+        )
         center = perception.center
         self._last_center = center
         self.bdi.set_belief("position", round(center.x), round(center.y))

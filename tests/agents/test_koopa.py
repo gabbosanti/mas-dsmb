@@ -87,14 +87,20 @@ def test_dispatch_drains_each_kind_queue_independently():
         goomba_factory=lambda _id: Recorder(),
         koopa_factory=lambda _id: Recorder(),
     )
-    runtime.perception_queue[AgentType.GOOMBA].put(message(GoombaPerception, "enemy-1", 5))
+    runtime.perception_queue[AgentType.GOOMBA].put(
+        message(GoombaPerception, "enemy-1", 5)
+    )
 
     assert runtime.dispatch_perceptions() == 1
     assert len(runtime.agents["enemy-1"].perceived) == 1
 
-    runtime.perception_queue[AgentType.KOOPA].put(message(KoopaPerception, "enemy-3", 10))
+    runtime.perception_queue[AgentType.KOOPA].put(
+        message(KoopaPerception, "enemy-3", 10)
+    )
     # A Koopa perception that ended up on the Goomba queue is not delivered.
-    runtime.perception_queue[AgentType.GOOMBA].put(message(KoopaPerception, "enemy-3", 10))
+    runtime.perception_queue[AgentType.GOOMBA].put(
+        message(KoopaPerception, "enemy-3", 10)
+    )
 
     assert runtime.dispatch_perceptions() == 1
     assert len(runtime.agents["enemy-3"].perceived) == 1
@@ -214,9 +220,9 @@ def test_lakitu_patrols_inside_its_area(lakitu):
     # At the right border of the area (home + 150): turn back.
     assert decide(agent, runtime, HOME_X + 150, 2) == [EnemyAction.MOVE_LEFT]
     # At the left border: turn back again.
-    assert decide(
-        agent, runtime, HOME_X - 150, 3, direction=SightDirection.LEFT
-    ) == [EnemyAction.MOVE_RIGHT]
+    assert decide(agent, runtime, HOME_X - 150, 3, direction=SightDirection.LEFT) == [
+        EnemyAction.MOVE_RIGHT
+    ]
 
 
 def test_lakitu_attacks_a_player_inside_its_area(lakitu):
@@ -239,7 +245,12 @@ def test_lakitu_ignores_a_player_outside_its_area(lakitu):
 
     # Visible (within 300px) but beyond the area border (home - 150).
     assert decide(
-        agent, runtime, HOME_X + 40, 2, direction=SightDirection.LEFT, player_x=HOME_X - 200
+        agent,
+        runtime,
+        HOME_X + 40,
+        2,
+        direction=SightDirection.LEFT,
+        player_x=HOME_X - 200,
     ) == [EnemyAction.MOVE_LEFT]  # plain patrol, keeps its heading
     assert agent._behaviour == "patrol"
 
@@ -250,7 +261,9 @@ def test_lakitu_logs_when_it_starts_attacking(lakitu, caplog):
     decide(agent, runtime, HOME_X, 1)
     decide(agent, runtime, HOME_X, 2, player_x=HOME_X + 100)
 
-    assert "[koopa enemy-3] patrol -> kill_mario: sees the player at x=1100" in caplog.text
+    assert (
+        "[koopa enemy-3] patrol -> kill_mario: sees the player at x=1100" in caplog.text
+    )
 
 
 def test_lakitu_dives_only_while_the_player_is_right_below(lakitu):

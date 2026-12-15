@@ -116,7 +116,10 @@ class AgentGameIntegration:
     def control_player_with_spade(self, player_id: str) -> None:
         """Hand the character of a disconnected player to its player agent."""
         world = self.engine.world_state
-        if world.get_player(player_id) is None and player_id not in world.respawn_timers:
+        if (
+            world.get_player(player_id) is None
+            and player_id not in world.respawn_timers
+        ):
             raise LookupError(f"Player {player_id!r} does not exist")
         self.spade_controlled_player_ids.add(player_id)
 
@@ -262,7 +265,7 @@ class AgentGameIntegration:
             else:
                 self._held_commands.pop(result.enemy_id, None)
 
-        return commands    
+        return commands
 
     def _poll_agent_actions(self):
         """Every queued ActionResult, from the queue of each enemy agent type.

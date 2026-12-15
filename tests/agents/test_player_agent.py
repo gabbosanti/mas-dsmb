@@ -43,7 +43,9 @@ def agent():
     return runtime.player_agents["player2"], runtime
 
 
-def decide(agent, run_bdi_steps, *, obstacles=(FLOOR,), enemies=(), on_ground=True, goal_x=None):
+def decide(
+    agent, run_bdi_steps, *, obstacles=(FLOOR,), enemies=(), on_ground=True, goal_x=None
+):
     agent, runtime = agent
     agent._update_beliefs(
         PlayerAgentPerception(
@@ -131,7 +133,10 @@ def test_logs_what_it_does(agent, run_bdi_steps, caplog):
     decide(agent, run_bdi_steps, obstacles=[ObstacleObservation(0, 100, 180, 32)])
 
     assert "[player player2] start -> reach_castle: running right" in caplog.text
-    assert "[player player2] reach_castle -> jump: jumping over a pit at x=125" in caplog.text
+    assert (
+        "[player player2] reach_castle -> jump: jumping over a pit at x=125"
+        in caplog.text
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -144,7 +149,10 @@ def driven():
     engine = GameEngine()
     engine.spawn_player("player2", x=200, y=853, join_index=1)
     integration = AgentGameIntegration(
-        engine, enabled=True, perception_interval_ticks=1, player_perception_interval_ticks=1
+        engine,
+        enabled=True,
+        perception_interval_ticks=1,
+        player_perception_interval_ticks=1,
     )
     integration.control_player_with_spade("player2")
     return engine, integration
@@ -253,7 +261,9 @@ def test_host_hands_a_disconnected_player_to_an_agent_and_back_on_rejoin():
     # ...then the player rejoins (new UDP port).
     feed = _RosterFeed()
     roster = GlobalRoster()
-    roster.add_player(RosterEntry("player1", "127.0.0.1", 50000, join_index=0, is_host=True))
+    roster.add_player(
+        RosterEntry("player1", "127.0.0.1", 50000, join_index=0, is_host=True)
+    )
     roster.add_player(RosterEntry("player2", "127.0.0.1", 50077, join_index=1))
     feed.messages.append(RosterUpdate(roster=roster))
     host.ws_handler = feed

@@ -108,7 +108,9 @@ def test_player_side_ignores_players_hidden_behind_an_obstacle():
     pipe = wall(140)
 
     assert (
-        vision.player_side(Position(100, 100), [body("p", 200)], (pipe,), vertical_tolerance=30)
+        vision.player_side(
+            Position(100, 100), [body("p", 200)], (pipe,), vertical_tolerance=30
+        )
         is None
     )
 

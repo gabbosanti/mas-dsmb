@@ -59,7 +59,7 @@ def test_a_sole_survivor_promotes_immediately_without_claiming():
 
 
 def test_promotion_replaces_a_crashed_host_in_world_and_roster_with_a_dummy():
-    nc, broker = make_controller(with_host_in_roster=True)
+    nc, _ = make_controller(with_host_in_roster=True)
     nc.engine.world_state.add_player(
         Player(player_id="player1", x=250, y=100, join_index=0)
     )

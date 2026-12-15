@@ -103,7 +103,9 @@ class GoombaAgent(EnemyAgent):
         self, perception: GoombaPerception, direction: SightDirection
     ) -> bool:
         """True if walking towards ``direction`` hits a wall or a void."""
-        return self._void_towards(perception, direction) or self.bump_sensor.obstacle_ahead(
+        return self._void_towards(
+            perception, direction
+        ) or self.bump_sensor.obstacle_ahead(
             position=perception.center,
             direction=direction,
             obstacles=perception.obstacles,

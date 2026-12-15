@@ -6,8 +6,8 @@ from distributed_smb.agents.agent_type import AgentType
 from distributed_smb.agents.models import (
     ActionResult,
     EnemyAction,
-    GoombaPerception,
     EnemyPerceptionMessage,
+    GoombaPerception,
     SightDirection,
 )
 from distributed_smb.application.agent_integration import (
